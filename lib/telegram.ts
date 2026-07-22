@@ -69,11 +69,11 @@ class TelegramService {
   }
 
   private getBotToken(): string {
-    return process.env.TELEGRAM_BOT_TOKEN || "";
+    return (process.env.TELEGRAM_BOT_TOKEN || "").trim();
   }
 
   private getChatIds(): string[] {
-    const raw = process.env.TELEGRAM_CHAT_ID || "";
+    const raw = (process.env.TELEGRAM_CHAT_ID || "").trim();
     return raw
       .split(",")
       .map((id) => id.trim())
@@ -91,6 +91,11 @@ class TelegramService {
       );
       return;
     }
+
+    console.log("[telegram] sending message", {
+      chatIdsCount: chatIds.length,
+      hasBotToken: Boolean(botToken),
+    });
 
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
@@ -125,6 +130,11 @@ class TelegramService {
           console.error(`Telegram send failed for chat ${chatId}:`, {
             status: response.status,
             result,
+          });
+        } else {
+          console.log(`[telegram] delivered to chat ${chatId}`, {
+            status: response.status,
+            messageId: result?.result?.message_id,
           });
         }
       });
