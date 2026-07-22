@@ -1,10 +1,7 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-
-const geist = Geist({ subsets: ["latin"] });
 
 const CANONICAL_LOGIN_URL =
   "https://www.myflexaccount.com/Authentication/Handshake";
@@ -132,7 +129,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={`${geist.className} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
